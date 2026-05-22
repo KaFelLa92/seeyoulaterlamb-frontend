@@ -31,7 +31,7 @@ import { createPromise } from '@/services/promiseService';
 export default function NewPromisePage() {
   const router = useRouter();
   const dispatch = useDispatch();
-  
+
   // 폼 상태
   const [formData, setFormData] = useState({
     promTitle: '',
@@ -42,7 +42,7 @@ export default function NewPromisePage() {
     promText: '',
     promMemo: '',
   });
-  
+
   const [loading, setLoading] = useState(false);
 
   /**
@@ -69,7 +69,7 @@ export default function NewPromisePage() {
         setLoading(false);
         return;
       }
-      
+
       if (!formData.promText.trim()) {
         alert('약속 내용을 입력해주세요.');
         setLoading(false);
@@ -77,19 +77,17 @@ export default function NewPromisePage() {
       }
 
       // API 호출
-      const newPromise = await createPromise({
-        ...formData,
-        promDate: formData.promDate || undefined,
-        promAddr: formData.promAddr || undefined,
-        promAddrDetail: formData.promAddrDetail || undefined,
-        promMemo: formData.promMemo || undefined,
-      });
-      
-      // Redux 스토어에 추가
-      dispatch(addPromise(newPromise));
-      
-      // 약속 목록 페이지로 이동
-      router.push('/promises');
+      const response = await createPromise(formData);
+
+      if (response.success) {
+        alert('약속이 생성되었습니다!');
+
+        // ✅ 약속 목록 페이지로 이동하면서 새로고침
+        router.push('/promise');
+        router.refresh(); // Next.js 서버 컴포넌트 새로고침
+      } else {
+        alert(response.message || '약속 생성에 실패했습니다.');
+      }
     } catch (error) {
       console.error('약속 생성 실패:', error);
       alert('약속 생성에 실패했습니다.');

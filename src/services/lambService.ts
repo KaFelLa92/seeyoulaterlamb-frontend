@@ -15,15 +15,6 @@ export const getAllLambs = async (): Promise<Lamb[]> => {
 };
 
 /**
- * 내가 키우는 양 목록 조회 API 호출
- * @returns 내 양 목록
- */
-export const getMyLambs = async (): Promise<Shepherd[]> => {
-  const response = await apiClient.get('/api/lamb/my');
-  return response.data.lambs || [];
-};
-
-/**
  * 양 상세 조회 API 호출
  * @param lambId 양 ID
  * @returns 양 상세 정보

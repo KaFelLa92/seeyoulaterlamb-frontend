@@ -28,7 +28,7 @@ import { loginSuccess } from '@/store/slices/authSlice';
 export default function LoginPage() {
   const router = useRouter();
   const dispatch = useDispatch();
-  
+
   // 폼 상태 관리
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -49,15 +49,19 @@ export default function LoginPage() {
     try {
       // 로그인 API 호출
       const response = await login(email, password);
-      
+
       if (response.success) {
-        // Redux 스토어에 로그인 정보 저장
+        // LocalStorage에 토큰 저장
+        localStorage.setItem('accessToken', response.accessToken);
+        localStorage.setItem('refreshToken', response.refreshToken);
+        localStorage.setItem('user', JSON.stringify(response.user));
+
+        // Redux 스토어에 저장
         dispatch(loginSuccess({
-          token: response.token,
+          token: response.accessToken,
           user: response.user,
         }));
-        
-        // 양 목장 페이지로 이동
+
         router.push('/farm');
       } else {
         setError(response.message || '로그인에 실패했습니다.');
